@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bored? Click Me</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+:root {
+    --rose-quartz: #F9CBD6;
+    --blush: #F2AFBC;
+    --red-wine: #9E182B;
+    --oat-milk: #F2E0D2;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, var(--oat-milk), var(--rose-quartz), var(--blush));
+    color: var(--red-wine);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    animation: fadeIn 1.2s ease-in;
+}
+
+/* Soft floating background effect */
+body::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: radial-gradient(circle at 20% 80%, rgba(242, 224, 210, 0.4), transparent 70%),
+                radial-gradient(circle at 80% 30%, rgba(249, 203, 214, 0.3), transparent 60%),
+                radial-gradient(circle at 50% 50%, rgba(242, 175, 188, 0.25), transparent 70%);
+    z-index: 0;
+    animation: floatBubbles 10s ease-in-out infinite alternate;
+    filter: blur(30px);
+}
+@keyframes floatBubbles {
+    from { transform: translateY(0px); }
+    to { transform: translateY(-30px); }
+}
+
+header {
+    text-align: center;
+    padding: 40px 20px;
+    background: rgba(242, 224, 210, 0.85);
+    border-radius: 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 25px rgba(158, 24, 43, 0.15);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(249, 203, 214, 0.4);
+    position: relative;
+    z-index: 1;
+    transition: transform 0.5s ease;
+}
+header:hover {
+    transform: scale(1.02);
+}
+
+h1 {
+    margin: 0;
+    font-size: 3.2em;
+    font-weight: 700;
+    color: var(--red-wine);
+    text-shadow: 0 0 15px rgba(242, 175, 188, 0.4);
+    animation: softGlow 3s ease-in-out infinite alternate;
+}
+@keyframes softGlow {
+    from { text-shadow: 0 0 10px rgba(158, 24, 43, 0.25); }
+    to { text-shadow: 0 0 25px rgba(158, 24, 43, 0.45); }
+}
+
+.random-section {
+    text-align: center;
+    padding: 30px 20px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+}
+
+.random-btn {
+    background: linear-gradient(135deg, var(--rose-quartz), var(--blush));
+    color: var(--red-wine);
+    border: 2px solid var(--red-wine);
+    padding: 20px 50px;
+    font-size: 2em;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border-radius: 60px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 25px rgba(158, 24, 43, 0.25);
+    position: relative;
+    overflow: hidden;
+}
+.random-btn::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(242, 175, 188, 0.5), transparent);
+    transition: left 0.6s;
+}
+.random-btn:hover::before {
+    left: 100%;
+}
+.random-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(158, 24, 43, 0.35);
+}
+.random-btn:active {
+    transform: scale(0.97);
+}
+
+/* Ripple click effect */
+.random-btn:focus {
+    outline: none;
+}
+.random-btn span {
+    position: relative;
+    z-index: 2;
+}
+.random-btn::after {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 0; height: 0;
+    background: rgba(158, 24, 43, 0.3);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    transition: all 0.5s ease;
+}
+.random-btn:active::after {
+    width: 200px; height: 200px;
+    opacity: 1;
+    transition: all 0.3s ease-out;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background: rgba(242, 224, 210, 0.9);
+    color: var(--red-wine);
+    width: 100%;
+    border-top: 1px solid rgba(249, 203, 214, 0.3);
+    font-size: 0.9em;
+    box-shadow: 0 -5px 15px rgba(158, 24, 43, 0.1);
+    z-index: 1;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 600px) {
+    h1 { font-size: 2.2em; }
+    .random-btn { font-size: 1.4em; padding: 15px 35px; }
+}
+</style>
+</head>
+<body>
+<header>
+    <h1>BORED?</h1>
+</header>
+
+<div class="random-section">
+    <button class="random-btn" onclick="goRandom()"><span>CLICK ME</span></button>
+</div>
+
+<footer>
+    <p>&copy; 2023 Bored Buster • Dive in!</p>
+</footer>
+
+<script>
+const sites = [
+    'https://alwaysjudgeabookbyitscover.com/',
+    'https://paint.toys/calligram/',
+    'https://weirdorconfusing.com/',
+    'https://maze.toys/mazes/mini/daily/',
+    'https://skribbl.io/',
+    'https://autosam.github.io/Tamaweb/',
+    'https://poki.com/es/g/we-become-what-we-behold',
+    'https://paveldogreat.github.io/WebGL-Fluid-Simulation/',
+    'https://checkbox.toys/scale/',
+    'https://binarypiano.com/',
+    'https://cursoreffects.com/',
+    'https://smashthewalls.com/',
+    'https://drawing.garden/',
+    'http://www.staggeringbeauty.com/',
+    'https://jacksonpollock.org/',
+    'https://checkboxrace.com/',
+    'https://www.koalastothemax.com/',
+    'https://sliding.toys/mystic-square/15-puzzle/daily/',
+    'https://cat-bounce.com/',
+    'https://maninthedark.com/',
+    'https://hackertyper.com/',
+    'https://pointerpointer.com/',
+    'https://lacquerlacquer.com/',
+    'https://thisisnotajumpscare.com/',
+    'https://www.thefactsite.com/',
+    'https://www.trashloop.com/',
+    'https://tunnelsnakes.com/',
+    'https://memory.toys/maze/easy/',
+    'https://optical.toys/schroders-stairs/',
+    'https://remoji.com/',
+    'https://zzz.zoomquilt.org/#google_vignette',
+    'https://papertoilet.com/',
+    'https://color.method.ac/'
+];
+
+function goRandom() {
+    const randomIndex = Math.floor(Math.random() * sites.length);
+    window.open(sites[randomIndex], '_blank');
+    const btn = document.querySelector('.random-btn span');
+    btn.textContent = 'ZAP! ✨';
+    setTimeout(() => { btn.textContent = 'CLICK ME'; }, 1500);
+}
+</script>
+</body>
+</html>
